@@ -26,3 +26,9 @@ run_once.py
 __init__.py
 config.json
 config/
+claude_desktop_config.json
+
+# Test files
+test_mcp_server.py
+SETUP_COMPLETE.md
+TESTING_GUIDE.md

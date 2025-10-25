@@ -16,7 +16,7 @@ def get_reddit_instance():
 
 TOPIC_SUBREDDITS = {
     "tech update": ["technology", "technews", "IndiaTech", "developersIndia"],
-    "ai": ["MachineLearning", "ArtificialIntelligence", "Singularity", "artificial"],
+    "ai": ["MachineLearning", "Singularity", "artificial", "LocalLLaMA"],
     "cybersecurity": ["cybersecurity", "netsec", "Malware"],
     "programming": ["programming", "learnprogramming", "java", "Python"],
     "startups": ["startups", "Entrepreneur", "startup"],
