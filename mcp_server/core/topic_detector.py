@@ -147,18 +147,36 @@ Now analyze the user's query."""
         }
 
     except Exception as e:
-        # Fallback: simple keyword matching
+        # Fallback: simple keyword matching with word boundaries
+        import re
         query_lower = user_query.lower()
 
-        # Check for keywords
+        # Special cases first (more specific matches)
+        if any(word in query_lower for word in ["daily news", "everything", "complete", "all news", "news summary"]):
+            return {
+                "detected_topic": "daily news",
+                "subreddits": ["news", "worldnews", "technology", "science", "business"][:5],
+                "reasoning": "Daily/comprehensive news request",
+                "confidence": "high"
+            }
+
+        # Check for keywords with word boundaries
+        matches = []
         for topic, subs in SUBREDDIT_MAPPINGS.items():
-            if topic in query_lower:
-                return {
-                    "detected_topic": topic,
-                    "subreddits": subs[:5],
-                    "reasoning": f"Keyword match for '{topic}'",
-                    "confidence": "medium"
-                }
+            # Use word boundary matching to avoid partial matches like "ai" in "daily"
+            if re.search(r'\b' + re.escape(topic) + r'\b', query_lower):
+                matches.append((topic, subs, len(topic)))
+
+        # Return the longest matching topic (more specific)
+        if matches:
+            matches.sort(key=lambda x: x[2], reverse=True)
+            best_match = matches[0]
+            return {
+                "detected_topic": best_match[0],
+                "subreddits": best_match[1][:5],
+                "reasoning": f"Keyword match for '{best_match[0]}'",
+                "confidence": "medium"
+            }
 
         # Default fallback
         return {
