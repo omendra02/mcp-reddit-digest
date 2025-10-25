@@ -1,18 +1,49 @@
 # MCP Reddit Digest Server
 
-A FastAPI-based MCP (Model Context Protocol) server that automatically fetches, summarizes, and delivers Reddit content directly to Slack. The system uses Azure OpenAI to create concise summaries of top posts from selected subreddits, formats them into organized PDF reports, and shares them with your team.
+An intelligent Reddit content aggregator that uses AI to fetch, summarize, and deliver Reddit posts. Works with **Claude Desktop** (MCP mode) or as a **standalone FastAPI service**.
+
+## 🌟 NEW: Smart AI-Powered Detection
+
+Just ask naturally and it automatically finds the right subreddits:
+- "What's happening in AI today?" → Fetches from r/MachineLearning, r/Singularity, etc.
+- "I want to travel to Udaipur" → Fetches from r/udaipur, r/IndiaTourism, etc.
+- "Latest news from India" → Fetches from r/india, r/IndiaTech, etc.
+- "Give me daily news summary" → Fetches from general news subreddits
 
 ## ✨ Features
 
-- 🔍 **Smart Reddit Monitoring**: Fetch top posts by topic (AI, cybersecurity, programming) or specify custom subreddits
-- 🧠 **AI-Powered Summaries**: Condense lengthy Reddit discussions using Azure OpenAI
-- 📝 **Clean Markdown Formatting**: Generate well-structured digests with posts organized by subreddit
-- 📄 **Professional PDF Reports**: Convert markdown to styled PDFs with custom CSS
-- 🔔 **Slack Integration**: Automatically deliver digests to your team's Slack channels
-- ⏱️ **Scheduled Delivery**: Configure automated digests on a daily or custom schedule
-- 🧩 **Modular Architecture**: Easily extend with new features or integrations
+- 🤖 **Smart Topic Detection**: AI automatically detects intent and selects relevant subreddits
+- 🔍 **Reddit Monitoring**: Fetch top posts by topic or specify custom subreddits
+- 🧠 **AI-Powered Summaries**: Condense Reddit discussions using Azure OpenAI
+- 📄 **Professional PDF Reports**: Generate styled PDFs with custom CSS
+- 🔔 **Slack Integration**: Automatically deliver digests to Slack channels
+- 🖥️ **Claude Desktop Integration**: Use as MCP tool in Claude Desktop
+- ⏱️ **Scheduled Delivery**: Configure automated digests (FastAPI mode)
 
-## Certified by MCPHub : [Reddit Digest - omendra02 MCP Server](https://mcphub.com/mcp-servers/omendra02/mcp-reddit-digest)
+## 🚀 Two Modes
+
+### 1. Claude Desktop (MCP Mode) - Recommended
+Use as a tool in Claude Desktop with natural language queries.
+
+**Quick Start:**
+```bash
+./setup_mcp.sh
+```
+
+See **[CLAUDE_DESKTOP_SETUP.md](CLAUDE_DESKTOP_SETUP.md)** for detailed instructions.
+
+### 2. Standalone FastAPI Server
+Run as an HTTP service with scheduled digests.
+
+**Quick Start:**
+```bash
+pip install -r requirements.txt
+uvicorn mcp_server.main:app --reload
+```
+
+## Certified by MCPHub
+
+[Reddit Digest - omendra02 MCP Server](https://mcphub.com/mcp-servers/omendra02/mcp-reddit-digest)
 
 ### Prerequisites
 

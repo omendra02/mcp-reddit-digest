@@ -1,0 +1,30 @@
+# Core MCP Server
+mcp>=1.0.0
+
+# Reddit API
+praw>=7.7.1
+
+# OpenAI
+openai>=1.12.0
+
+# Slack Integration
+slack-sdk>=3.23.0
+
+# PDF Generation
+reportlab>=4.3.1
+markdown2>=2.4.0
+weasyprint>=60.0
+
+# Scheduling (optional - for standalone mode)
+APScheduler>=3.10.4
+
+# FastAPI (optional - for HTTP mode)
+fastapi>=0.109.0
+uvicorn>=0.27.0
+pydantic>=2.5.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Utilities
+PyYAML>=6.0.1

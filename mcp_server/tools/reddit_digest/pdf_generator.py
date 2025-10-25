@@ -7,10 +7,19 @@ from mcp_server.tools.reddit_digest.reddit_fetcher import fetch_subreddit_posts
 from mcp_server.core.summarizer import summarize_posts
 
 def save_pdf_from_markdown(markdown_text: str, topic: str):
+    # Get the project root directory (3 levels up from this file)
+    current_file_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.abspath(os.path.join(current_file_dir, '..', '..', '..'))
+    output_dir = os.path.join(project_root, 'output')
+
+    # Create output directory if it doesn't exist
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Generate filenames with absolute paths
     date_str = datetime.now().strftime('%Y%m%d')
     filename_base = f"reddit_digest_{topic}_{date_str}"
-    md_path = f"{filename_base}.md"
-    pdf_path = f"{filename_base}.pdf"
+    md_path = os.path.join(output_dir, f"{filename_base}.md")
+    pdf_path = os.path.join(output_dir, f"{filename_base}.pdf")
 
     with open(md_path, "w") as f:
         f.write(markdown_text)
